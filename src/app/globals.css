@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0B1020;
+  --color-foreground: #ffffff;
+  --color-primary: #00E5FF;
+  --color-secondary: #1E293B;
+  --color-muted: #94A3B8;
+  
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-manrope), sans-serif;
+}
+
+/* 
+  Base Styles
+  In v4, utilities are automatically available based on the theme variables.
+  We can just set the base styles directly.
+*/
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* 
+  Scrollbar Utilities
+  Hide scrollbar while maintaining scroll functionality
+*/
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* 
+  Custom Scrollbar (Optional - for areas where you want styled scrollbars)
+*/
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(30, 41, 59, 0.3);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.3);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.5);
+}
+
+/* 
+  Smooth Scrolling
+*/
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* 
+  Selection Styling
+*/
+::selection {
+  background-color: rgba(0, 229, 255, 0.3);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: rgba(0, 229, 255, 0.3);
+  color: #ffffff;
+}
+
+/* 
+  Focus Visible Styling
+*/
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* 
+  Animations
+*/
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* 
+  Utility Classes
+*/
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 229, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+.gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(
+    to right,
+    var(--color-primary),
+    #06B6D4,
+    var(--color-primary)
+  );
+}
+
+/* 
+  Glass Morphism Effect
+*/
+.glass {
+  background: rgba(11, 16, 32, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-strong {
+  background: rgba(11, 16, 32, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* 
+  Gradient Borders
+*/
+.gradient-border {
+  position: relative;
+  background: var(--color-background);
+  border-radius: 16px;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    #06B6D4,
+    transparent
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 
+  Loading States
+*/
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.4) 0%,
+    rgba(30, 41, 59, 0.6) 50%,
+    rgba(30, 41, 59, 0.4) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* 
+  Glow Effects
+*/
+.glow-primary {
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.3),
+              0 0 40px rgba(0, 229, 255, 0.2),
+              0 0 60px rgba(0, 229, 255, 0.1);
+}
+
+.glow-primary-strong {
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.5),
+              0 0 60px rgba(0, 229, 255, 0.3),
+              0 0 90px rgba(0, 229, 255, 0.2);
+}
+
+/* 
+  Typography Enhancements
+*/
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* 
+  Carousel/Slider Snap Points
+*/
+.snap-container {
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+.snap-item {
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* 
+  Print Styles
+*/
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* 
+  Dark Mode Overrides (if implementing theme toggle)
+*/
+@media (prefers-color-scheme: light) {
+  /* Add light mode overrides here if needed */
+}
+
+/* 
+  Reduced Motion Support
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Add this to your globals.css file */
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.hover-parent:hover .animate-marquee,
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Alternative: if the parent hover doesn't work, use this */
+.pause-marquee {
+  animation-play-state: running;
+}
+
+.pause-marquee:hover {
+  animation-play-state: paused;
+}
+
+
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee 40s linear infinite;
+}
+
+.pause-marquee {
+  animation-play-state: running;
+}
+
+.pause-marquee:hover {
+  animation-play-state: paused;
+}
+
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee 40s linear infinite;
+}
+
+.pause-marquee {
+  animation-play-state: running;
+}
+
+.pause-marquee:hover {
+  animation-play-state: paused;
+}
